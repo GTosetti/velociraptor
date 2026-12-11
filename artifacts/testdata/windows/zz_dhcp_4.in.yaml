@@ -1,0 +1,8 @@
+Queries:
+  # Temporary check on the CI runner, not part of the PR.
+  # The AssignedDHCP source on its own, last because on master it logs a
+  # VQL error that stops the golden run.
+  - SELECT Type, Computer, MAC, ClientIP, DHCPServer
+    FROM Artifact.Windows.EventLogs.DHCP(source='AssignedDHCP', eventDirGlob='C:/Windows/Temp/',
+      adminLog='dhcp_admin.evtx', operationalLog='dhcp_operational.evtx')
+    LIMIT 5

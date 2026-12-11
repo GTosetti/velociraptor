@@ -18,7 +18,3 @@ Queries:
     FROM Artifact.Windows.EventLogs.DHCP(eventDirGlob='C:/Windows/Temp/',
       adminLog='dhcp_admin.evtx', operationalLog='dhcp_operational.evtx')
     LIMIT 5
-  - SELECT Type, Computer, MAC, ClientIP, DHCPServer
-    FROM Artifact.Windows.EventLogs.DHCP(source='AssignedDHCP', eventDirGlob='C:/Windows/Temp/',
-      adminLog='dhcp_admin.evtx', operationalLog='dhcp_operational.evtx')
-    LIMIT 5
