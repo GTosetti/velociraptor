@@ -1,0 +1,10 @@
+Queries:
+  # Temporary check on the CI runner, not part of the PR.
+  # Turn on the DHCP client operational log and renew the lease.
+  - SELECT ReturnCode FROM execve(argv=['wevtutil.exe', 'sl', 'Microsoft-Windows-Dhcp-Client/Operational', '/e:true'])
+  - SELECT ReturnCode FROM execve(argv=['ipconfig.exe', '/renew'])
+  - SELECT sleep(time=5) AS Slept FROM scope()
+
+  # What the live channel holds, independent of the file on disk.
+  - SELECT Stdout FROM execve(argv=['wevtutil.exe', 'gli', 'Microsoft-Windows-Dhcp-Client/Operational'])
+  - SELECT Stdout FROM execve(argv=['wevtutil.exe', 'qe', 'Microsoft-Windows-Dhcp-Client/Operational', '/rd:true', '/c:15', '/f:text'], length=200000)

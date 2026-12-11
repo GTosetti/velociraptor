@@ -1,0 +1,7 @@
+Queries:
+  # Temporary check on the CI runner, not part of the PR.
+  # A full release and renew, in case a plain renew does not log event 60000.
+  - SELECT ReturnCode FROM execve(argv=['cmd.exe', '/c', 'ipconfig /release >NUL & ipconfig /renew >NUL'])
+  - SELECT sleep(time=5) AS Slept FROM scope()
+  - SELECT Stdout FROM execve(argv=['wevtutil.exe', 'gli', 'Microsoft-Windows-Dhcp-Client/Operational'])
+  - SELECT Stdout FROM execve(argv=['wevtutil.exe', 'qe', 'Microsoft-Windows-Dhcp-Client/Operational', '/q:*[System[(EventID=60000)]]', '/c:2', '/f:xml'], length=200000)
