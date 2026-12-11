@@ -1,0 +1,24 @@
+Queries:
+  # Temporary check on the CI runner, not part of the PR.
+  # Export both channels so the files read below are complete.
+  - SELECT ReturnCode, Stderr FROM execve(argv=['wevtutil.exe', 'epl', 'Microsoft-Windows-Dhcp-Client/Operational', 'C:/Windows/Temp/dhcp_operational.evtx', '/ow:true'])
+  - SELECT ReturnCode, Stderr FROM execve(argv=['wevtutil.exe', 'epl', 'Microsoft-Windows-Dhcp-Client/Admin', 'C:/Windows/Temp/dhcp_admin.evtx', '/ow:true'])
+
+  - SELECT System.EventID.Value AS EventID, count() AS Count
+    FROM parse_evtx(filename='C:/Windows/Temp/dhcp_operational.evtx') GROUP BY EventID
+  - SELECT System.EventID.Value AS EventID, count() AS Count
+    FROM parse_evtx(filename='C:/Windows/Temp/dhcp_admin.evtx') GROUP BY EventID
+
+  # Raw fields of event 60000.
+  - SELECT EventData FROM parse_evtx(filename='C:/Windows/Temp/dhcp_operational.evtx')
+    WHERE System.EventID.Value = 60000 LIMIT 2
+
+  # The artifact on this branch, pointed at the exported files.
+  - SELECT Type, Computer, MAC, ClientIP, DHCPServer
+    FROM Artifact.Windows.EventLogs.DHCP(eventDirGlob='C:/Windows/Temp/',
+      adminLog='dhcp_admin.evtx', operationalLog='dhcp_operational.evtx')
+    LIMIT 5
+  - SELECT Type, Computer, MAC, ClientIP, DHCPServer
+    FROM Artifact.Windows.EventLogs.DHCP(source='AssignedDHCP', eventDirGlob='C:/Windows/Temp/',
+      adminLog='dhcp_admin.evtx', operationalLog='dhcp_operational.evtx')
+    LIMIT 5
